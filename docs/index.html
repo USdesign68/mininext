@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>下载 · Mini Next</title>
+  <meta name="description" content="Mini Next 官方下载：Windows 安装包与全部历史版本；macOS、Android、iOS 即将推出。" />
+  <link rel="icon" type="image/png" href="assets/falcon.png" />
+  <style>
+    /* ── 令牌：沿用客户端双主题（浅：暖白×紫 / 深：蓝黑×电光紫） ───────── */
+    :root {
+      color-scheme: light;
+      --bg: #f4f3f0;
+      --panel: #fbfbf9;
+      --card: #ffffff;
+      --line: #e7e5de;
+      --line-soft: #efede7;
+      --ink: #1b1b1b;
+      --ink-2: #64645f;
+      --ink-3: #8c8c86;
+      --primary: #6d3fd1;
+      --primary-strong: #6d3fd1;
+      --primary-soft: #f0eafe;
+      --on-accent: #ffffff;
+      --ok: #237a52;
+      --ok-soft: rgba(35, 122, 82, 0.12);
+      --glow: rgba(139, 92, 246, 0.08);
+      --shadow: 0 18px 40px -28px rgba(46, 30, 80, 0.35);
+      --radius: 16px;
+      --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #04070f;
+      --panel: #182135;
+      --card: #182135;
+      --card-top: #1e2a42;
+      --line: #3a4965;
+      --line-soft: #27354e;
+      --ink: #fcfdff;
+      --ink-2: #c7cddb;
+      --ink-3: #9da8be;
+      --primary: #a855f7;
+      --primary-strong: #8b3fe0;
+      --primary-soft: rgba(168, 85, 247, 0.14);
+      --on-accent: #ffffff;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --glow: rgba(139, 92, 246, 0.16);
+      --shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.75);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 620px at 82% -10%, var(--glow), transparent 64%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { width: min(1040px, 100%); margin: 0 auto; padding: 0 24px; }
+
+    /* ── 顶栏 ─────────────────────────────────────────────────────────── */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0 8px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .top__tools { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink-2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .icon-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn .icon-moon { display: none; }
+    :root[data-theme="dark"] .icon-btn .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-btn .icon-moon { display: block; }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero { padding: 44px 0 30px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      font-weight: 800;
+    }
+    .lede {
+      margin: 14px 0 0;
+      max-width: 620px;
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+    .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .pill--muted { background: transparent; color: var(--ink-3); padding: 0; font-weight: 500; }
+
+    /* ── 平台卡片 ─────────────────────────────────────────────────────── */
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .platform-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    :root[data-theme="dark"] .platform-card { background: linear-gradient(180deg, var(--card-top), var(--card)); }
+    .platform-card.is-ready:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: transparent; }
+    .platform-card.is-soon { opacity: 0.82; }
+
+    .platform-card__head { display: flex; align-items: flex-start; gap: 12px; }
+    .platform-card__icon {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .platform-card__icon svg { width: 22px; height: 22px; }
+    .platform-card__title { flex: 1; min-width: 0; }
+    .platform-card__title h2 { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+    .platform-card__req { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); }
+
+    .badge {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge--ok { background: var(--ok-soft); color: var(--ok); }
+    .badge--soon { background: var(--primary-soft); color: var(--primary); }
+    .badge--brand { background: var(--primary); color: var(--on-accent); }
+
+    .platform-card__desc { margin: 0; min-height: 42px; font-size: 13px; color: var(--ink-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn--primary { background: var(--primary-strong); color: var(--on-accent); }
+    .btn--primary:hover { filter: brightness(1.08); }
+    .btn[aria-disabled="true"], .btn:disabled {
+      background: var(--line-soft);
+      color: var(--ink-3);
+      cursor: default;
+      pointer-events: none;
+    }
+    .platform-card__note {
+      margin: 0;
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--ink-3);
+      overflow-wrap: anywhere;
+    }
+    .platform-card__note code { font-family: var(--mono); font-size: 11px; }
+
+    /* ── 提示卡 ───────────────────────────────────────────────────────── */
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 26px 0 0;
+    }
+    .tip {
+      padding: 16px 18px;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .tip h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+    .tip p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+    /* ── 全部版本 ─────────────────────────────────────────────────────── */
+    .versions { margin-top: 40px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .section-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .section-head .hint { font-size: 12px; color: var(--ink-3); }
+
+    .ver-list { border-top: 1px solid var(--line); }
+    .ver-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .ver-row__meta { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; }
+    .ver-row__tag {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .ver-row__tag:hover { color: var(--primary); }
+    .ver-row__date { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+    .ver-row__os { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .os-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      background: var(--card);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    a.os-chip:hover { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .os-chip svg { width: 13px; height: 13px; }
+    .os-chip.is-off { color: var(--ink-3); border-style: dashed; opacity: 0.7; pointer-events: none; }
+
+    .state-box {
+      padding: 22px 18px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 13px;
+    }
+    .state-box a { color: var(--primary); font-weight: 600; }
+
+    /* ── 页脚 ─────────────────────────────────────────────────────────── */
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 48px;
+      padding: 20px 0 34px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .foot a { color: var(--ink-2); text-decoration: none; }
+    .foot a:hover { color: var(--primary); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 30px 0 22px; }
+      .platforms, .tips { grid-template-columns: minmax(0, 1fr); }
+      .platform-card { padding: 18px; }
+      .platform-card__desc { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./">
+        <img src="assets/falcon.png" alt="" width="30" height="30" />
+        <span>Mini Next</span>
+      </a>
+      <div class="top__tools">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/USdesign68/mininext-releases" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">官方下载</p>
+      <h1>下载 Mini Next</h1>
+      <p class="lede">Windows 上的一站式网络代理客户端：自带内核，导入订阅就能连。装好之后，新版本会在应用内自动更新。</p>
+      <div class="hero-meta">
+        <span class="pill" id="latestPill">正在读取最新版本…</span>
+        <span class="pill pill--muted" id="latestDate"></span>
+      </div>
+    </section>
+
+    <section class="platforms" aria-label="选择平台">
+      <article class="platform-card is-ready" data-os="windows">
+        <div class="platform-card__head">
+          <span class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6.3" height="6.3" rx=".7"/><rect x="8.7" y="1" width="6.3" height="6.3" rx=".7"/><rect x="1" y="8.7" width="6.3" height="6.3" rx=".7"/><rect x="8.7" y="8.7" width="6.3" height="6.3" rx=".7"/></svg>
+          </span>
+          <div class="platform-card__title">
+            <h2>Windows</h2>
+            <p class="platform-card__req">Windows 10 / 11 · x64</p>
+          </div>
+          <span class="badge badge--ok" id="winBadge">可用</span>
+        </div>
+        <p class="platform-card__desc">NSIS 安装包（.exe），按用户安装，无需管理员权限。下载后双击安装即可。</p>
+        <a class="btn btn--primary" id="winDownload" href="https://github.com/USdesign68/mininext-releases/releases/latest" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4.5 20.5h15"/></svg>
+          <span id="winBtnLabel">正在获取最新版本…</span>
+        </a>
+        <p class="platform-card__note" id="winNote"></p>
+      </article>
+
+      <article class="platform-card is-soon" data-os="macos">
+        <div class="platform-card__head">
+          <span class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+          </span>
+          <div class="platform-card__title">
+            <h2>macOS</h2>
+            <p class="platform-card__req">macOS 13+ · Apple 芯片 / Intel</p>
+          </div>
+          <span class="badge badge--soon">即将推出</span>
+        </div>
+        <p class="platform-card__desc">与 Windows 同一份内核与业务逻辑的 macOS 版本，正在开发中。</p>
+        <button class="btn" type="button" disabled>即将推出</button>
+        <p class="platform-card__note">发布后会在这里提供 .dmg 下载。</p>
+      </article>
+
+      <article class="platform-card is-soon" data-os="android">
+        <div class="platform-card__head">
+          <span class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.2a6.5 6.5 0 0 1 13 0Z"/><path d="M5.5 11.2v5.3a1.6 1.6 0 0 0 1.6 1.6h9.8a1.6 1.6 0 0 0 1.6-1.6v-5.3"/><path d="m7.6 5.6 1.1 1.9M16.4 5.6l-1.1 1.9"/><circle cx="9.2" cy="8.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="8.7" r=".8" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div class="platform-card__title">
+            <h2>Android</h2>
+            <p class="platform-card__req">Android 10+ · APK</p>
+          </div>
+          <span class="badge badge--soon">即将推出</span>
+        </div>
+        <p class="platform-card__desc">手机端将复用同一份业务核心，通过系统 VPN 服务接管流量。</p>
+        <button class="btn" type="button" disabled>即将推出</button>
+        <p class="platform-card__note">发布后会在这里提供 .apk 下载。</p>
+      </article>
+
+      <article class="platform-card is-soon" data-os="ios">
+        <div class="platform-card__head">
+          <span class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.6h3"/></svg>
+          </span>
+          <div class="platform-card__title">
+            <h2>iOS</h2>
+            <p class="platform-card__req">iOS 16+ · App Store</p>
+          </div>
+          <span class="badge badge--soon">即将推出</span>
+        </div>
+        <p class="platform-card__desc">iOS 版本尚未排期，上线后会通过 App Store 分发。</p>
+        <button class="btn" type="button" disabled>即将推出</button>
+        <p class="platform-card__note">iOS 不允许应用内自更新，由系统商店负责升级。</p>
+      </article>
+    </section>
+
+    <section class="tips" aria-label="安装与更新提示">
+      <div class="tip">
+        <h3>首次安装提示</h3>
+        <p>安装包暂未做代码签名，Windows 可能弹出 SmartScreen 提示：点「更多信息 → 仍要运行」即可，不是文件损坏。</p>
+      </div>
+      <div class="tip">
+        <h3>自动更新</h3>
+        <p>装好之后打开「设置 → 关于 → 检查更新」，发现新版本会直接下载、校验签名并覆盖安装，订阅与设置都会保留。</p>
+      </div>
+    </section>
+
+    <section class="versions" aria-label="全部版本">
+      <div class="section-head">
+        <h2>全部版本</h2>
+        <span class="hint" id="verCount"></span>
+      </div>
+      <div id="versionsBody">
+        <div class="state-box">正在读取版本列表…</div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>© <span id="year"></span> Mini Next · GPL-3.0-only</span>
+      <span>
+        <a href="https://github.com/USdesign68/mininext-releases/releases" target="_blank" rel="noopener">Releases</a>
+        ·
+        <a href="https://github.com/USdesign68/mininext-releases" target="_blank" rel="noopener">发布仓库</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var REPO = 'USdesign68/mininext-releases';
+      var API = 'https://api.github.com/repos/' + REPO + '/releases?per_page=100';
+      var RELEASES_PAGE = 'https://github.com/' + REPO + '/releases';
+
+      // ── 主题：记住手动选择，否则跟随系统 ─────────────────────────────
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('mn-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+        else root.setAttribute('data-theme', window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) { root.setAttribute('data-theme', 'light'); }
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('mn-theme', next); } catch (e) {}
+      });
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      // ── 工具 ──────────────────────────────────────────────────────────
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        var p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      }
+      function fmtSize(bytes) {
+        if (!bytes) return '';
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      }
+      function cleanVersion(tag) { return String(tag || '').replace(/^v/i, ''); }
+
+      var OS_ICONS = {
+        windows: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6.3" height="6.3" rx=".7"/><rect x="8.7" y="1" width="6.3" height="6.3" rx=".7"/><rect x="1" y="8.7" width="6.3" height="6.3" rx=".7"/><rect x="8.7" y="8.7" width="6.3" height="6.3" rx=".7"/></svg>',
+        macos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
+        android: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.2a6.5 6.5 0 0 1 13 0Z"/><path d="M5.5 11.2v5.3a1.6 1.6 0 0 0 1.6 1.6h9.8a1.6 1.6 0 0 0 1.6-1.6v-5.3"/></svg>',
+        ios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.6h3"/></svg>'
+      };
+      var OS_LABEL = { windows: 'Windows', macos: 'macOS', android: 'Android', ios: 'iOS' };
+      var OS_ORDER = ['windows', 'macos', 'android', 'ios'];
+
+      // 按安装包文件名认平台；签名(.sig)、清单(.json)、校验文件不算安装包。
+      function classifyAsset(name) {
+        var n = String(name || '').toLowerCase();
+        if (/\.(sig|json|txt|sha256|blockmap)$/.test(n)) return null;
+        if (/\.exe$/.test(n)) return 'windows';
+        if (/\.(dmg|pkg)$/.test(n)) return 'macos';
+        if (/\.apk$/.test(n)) return 'android';
+        if (/\.ipa$/.test(n)) return 'ios';
+        return null;
+      }
+      function pickAssets(release) {
+        var out = {};
+        (release.assets || []).forEach(function (a) {
+          var os = classifyAsset(a.name);
+          if (os && !out[os]) out[os] = { name: a.name, size: a.size, url: a.browser_download_url, digest: a.digest || '' };
+        });
+        return out;
+      }
+
+      // ── 渲染 ──────────────────────────────────────────────────────────
+      function render(releases) {
+        var list = releases
+          .filter(function (r) { return !r.draft; })
+          .map(function (r) {
+            return {
+              tag: r.tag_name,
+              version: cleanVersion(r.tag_name),
+              name: r.name || r.tag_name,
+              date: r.published_at || r.created_at,
+              url: r.html_url,
+              prerelease: !!r.prerelease,
+              assets: pickAssets(r)
+            };
+          })
+          .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+
+        var latest = null;
+        for (var i = 0; i < list.length; i++) { if (!list[i].prerelease) { latest = list[i]; break; } }
+        if (!latest && list.length) latest = list[0];
+
+        var pill = $('latestPill');
+        var dateEl = $('latestDate');
+        var winBtn = $('winDownload');
+        var winLabel = $('winBtnLabel');
+        var winNote = $('winNote');
+        var winBadge = $('winBadge');
+
+        if (!latest) {
+          pill.textContent = '暂无发布版本';
+          winLabel.textContent = '暂无 Windows 安装包';
+          winBtn.setAttribute('aria-disabled', 'true');
+          winBtn.setAttribute('href', RELEASES_PAGE);
+          winBadge.className = 'badge badge--soon';
+          winBadge.textContent = '未发布';
+          winNote.textContent = '';
+        } else {
+          pill.textContent = '最新版本 v' + latest.version;
+          dateEl.textContent = fmtDate(latest.date) ? '发布于 ' + fmtDate(latest.date) : '';
+          var w = latest.assets.windows;
+          if (w) {
+            winBtn.setAttribute('href', w.url);
+            winBtn.removeAttribute('aria-disabled');
+            winLabel.textContent = '下载 Windows 版 · v' + latest.version;
+            winBadge.className = 'badge badge--ok';
+            winBadge.textContent = '当前版本';
+            var bits = [];
+            if (fmtSize(w.size)) bits.push(fmtSize(w.size));
+            if (w.digest && /^sha256:/i.test(w.digest)) bits.push('SHA256 ' + w.digest.slice(7, 19) + '…');
+            winNote.textContent = bits.join(' · ');
+            if (w.digest) winNote.title = 'SHA256: ' + w.digest.replace(/^sha256:/i, '');
+          } else {
+            winBtn.setAttribute('aria-disabled', 'true');
+            winBtn.setAttribute('href', RELEASES_PAGE);
+            winLabel.textContent = '该版本暂无 Windows 安装包';
+            winNote.textContent = '';
+          }
+        }
+
+        var body = $('versionsBody');
+        var count = $('verCount');
+        if (!list.length) {
+          body.innerHTML = '<div class="state-box">还没有发布任何版本。</div>';
+          count.textContent = '';
+          return;
+        }
+        count.textContent = '共 ' + list.length + ' 个版本';
+
+        var html = '<div class="ver-list">';
+        list.forEach(function (r) {
+          html += '<div class="ver-row">';
+          html += '<div class="ver-row__meta">';
+          html += '<a class="ver-row__tag" href="' + esc(r.url) + '" target="_blank" rel="noopener">v' + esc(r.version) + '</a>';
+          if (latest && r.tag === latest.tag) html += '<span class="badge badge--brand">最新</span>';
+          if (r.prerelease) html += '<span class="badge badge--soon">预览</span>';
+          var d = fmtDate(r.date);
+          if (d) html += '<span class="ver-row__date">' + esc(d) + '</span>';
+          html += '</div><div class="ver-row__os">';
+          OS_ORDER.forEach(function (os) {
+            var a = r.assets[os];
+            if (a) {
+              html += '<a class="os-chip" href="' + esc(a.url) + '" title="' + esc(a.name + (a.digest ? ' · ' + a.digest : '')) + '">' +
+                OS_ICONS[os] + '<span>' + OS_LABEL[os] + '</span></a>';
+            } else {
+              html += '<span class="os-chip is-off" title="该版本暂无 ' + OS_LABEL[os] + ' 安装包">' +
+                OS_ICONS[os] + '<span>' + OS_LABEL[os] + '</span></span>';
+            }
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+        body.innerHTML = html;
+      }
+
+      function showError() {
+        $('latestPill').textContent = '暂时读不到版本列表';
+        $('winBtnLabel').textContent = '前往 Releases 下载';
+        var winBtn = $('winDownload');
+        winBtn.setAttribute('href', RELEASES_PAGE);
+        winBtn.removeAttribute('aria-disabled');
+        $('winNote').textContent = '可能是网络问题；点上方按钮可直接打开 Releases 页面。';
+        $('versionsBody').innerHTML = '<div class="state-box">读取版本列表失败，可前往 <a href="' + RELEASES_PAGE + '" target="_blank" rel="noopener">Releases 页面</a> 查看。</div>';
+      }
+
+      // ── 读取 GitHub Releases（公开仓库匿名可读） ────────────────────
+      $('year').textContent = String(new Date().getFullYear());
+      if (!window.fetch) { showError(); return; }
+      fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) throw new Error('bad payload');
+          render(data);
+        })
+        .catch(function () { showError(); });
+    })();
+  </script>
+</body>
+</html>
